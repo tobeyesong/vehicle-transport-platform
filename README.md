@@ -1,40 +1,71 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/create-next-app).
+# Atlas Auto Logistics
 
-## Getting Started
+A production-oriented foundation for a vehicle transportation SaaS platform serving athletes, agents, managers, dealerships, and retail customers.
 
-First, run the development server:
+Phase 1 focuses on the customer portal and operations workflow: authentication-ready architecture, quote requests, vehicle profiles, shipment management, notifications, admin work queue, Supabase data model, Stripe payment seams, and HubSpot CRM sync seams.
+
+## Stack
+
+- Next.js App Router, React, TypeScript, Tailwind CSS
+- Supabase Auth/Postgres with row-level security migration
+- Stripe Payment Intents and webhook handler scaffolding
+- HubSpot CRM client and webhook handler scaffolding
+- REST route handlers with Zod validation
+- Vitest unit tests and browser QA notes
+
+## Local Setup
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
+bun install
+cp .env.example .env.local
 bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/route.ts`. The page auto-updates as you edit the file.
+The app runs with mock data when service credentials are not present. Add real keys in `.env.local` to enable Supabase, Stripe, and HubSpot integrations.
 
-## Learn More
+## Verification
 
-To learn more about Next.js, take a look at the following resources:
+```bash
+bun run typecheck
+bun run lint
+bun test
+bun run build
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Responsive QA has been checked at 390px, 768px, and 1440px across the dashboard, quote, shipments, vehicles, and admin routes.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Environment
 
-## Deploy on Vercel
+See `.env.example` for the full list.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+| Variable | Purpose |
+| --- | --- |
+| `NEXT_PUBLIC_SUPABASE_URL` | Browser-safe Supabase project URL |
+| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Browser-safe Supabase anon key |
+| `SUPABASE_SERVICE_ROLE_KEY` | Server-only admin key for protected writes |
+| `STRIPE_SECRET_KEY` | Server-side Stripe API key |
+| `STRIPE_WEBHOOK_SECRET` | Stripe webhook signature verification |
+| `HUBSPOT_PRIVATE_APP_TOKEN` | HubSpot private app token |
+| `HUBSPOT_WEBHOOK_SECRET` | HubSpot webhook signature verification |
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Project Map
 
-## API Routes
+```text
+src/app                 App Router pages and route handlers
+src/components          Portal, dashboard, form, and admin UI
+src/lib                 Types, validation, repositories, integration clients
+supabase/migrations     Initial Postgres schema, indexes, and RLS policies
+docs                    Product plan, architecture, API, QA, timeline
+test                    Vitest coverage for validators
+```
 
-This directory contains example API routes for the headless API app.
+## Documentation
 
-For more details, see [route.js file convention](https://nextjs.org/docs/app/api-reference/file-conventions/route).
+- [Product plan](docs/product-plan.md)
+- [Architecture](docs/architecture.md)
+- [API contract](docs/api.md)
+- [Testing and QA](docs/testing-qa.md)
+- [Timeline and budget](docs/timeline-budget.md)
+- [Autoplan review](docs/autoplan-review.md)
