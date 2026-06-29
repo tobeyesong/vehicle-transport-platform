@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { AppShell } from "@/components/app-shell";
+import { CommandSurface } from "@/components/command-surface";
 import { MetricCard } from "@/components/metric-card";
 import { NotificationList } from "@/components/notification-list";
 import { ShipmentTable } from "@/components/shipment-table";
@@ -19,7 +20,7 @@ export default function DashboardPage() {
     <AppShell
       actions={
         <Link
-          className="relative hidden min-h-9 items-center rounded-md bg-emerald-700 px-3 py-2 text-sm font-semibold text-white hover:bg-emerald-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700 sm:inline-flex"
+          className="relative hidden min-h-9 items-center rounded-xl bg-white px-3 py-2 text-sm font-semibold text-zinc-800 ring-1 ring-zinc-950/5 hover:text-[#2563eb] sm:inline-flex"
           href="/quote"
         >
           <span
@@ -32,8 +33,10 @@ export default function DashboardPage() {
       eyebrow="Customer portal"
       title="Transport command center"
     >
+      <CommandSurface quoteRequests={quoteRequests} shipments={shipments} />
+
       <div className="@container">
-        <div className="grid gap-5 @2xl:grid-cols-2 @5xl:grid-cols-4">
+        <div className="mt-5 grid gap-4 @2xl:grid-cols-2 @5xl:grid-cols-4">
           <MetricCard
             detail="Carrier assigned or actively moving."
             label="Active shipments"
@@ -57,17 +60,22 @@ export default function DashboardPage() {
         </div>
       </div>
 
-      <div className="mt-6 grid gap-5 xl:grid-cols-[1fr_360px]">
+      <div className="mt-5 grid gap-5 xl:grid-cols-[1fr_380px]">
         <ShipmentTable shipments={shipments} />
         <div className="space-y-5">
-          <section className="rounded-lg bg-white p-5 ring-1 ring-zinc-950/10">
-            <h3 className="text-lg font-semibold text-zinc-950">
-              Quote approvals
-            </h3>
+          <section className="rounded-[24px] bg-white/92 p-5 shadow-[0_18px_60px_rgba(21,24,33,0.08)] ring-1 ring-zinc-950/5">
+            <div className="flex items-center justify-between gap-4">
+              <h3 className="text-lg font-semibold text-zinc-950">
+                Quote approvals
+              </h3>
+              <span className="rounded-full bg-[#edffe1] px-3 py-1 text-sm/6 font-medium text-zinc-700 ring-1 ring-[#b7ff4a]/40">
+                live
+              </span>
+            </div>
             <div className="mt-4 space-y-4">
               {quoteRequests.map((quote) => (
                 <article
-                  className="rounded-md bg-zinc-50 p-4 ring-1 ring-zinc-950/10"
+                  className="rounded-[18px] bg-[#f8fbff] p-4 ring-1 ring-zinc-950/5"
                   key={quote.id}
                 >
                   <div className="flex items-center justify-between gap-3">

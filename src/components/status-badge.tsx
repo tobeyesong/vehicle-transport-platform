@@ -2,20 +2,20 @@ import type { QuoteStatus, ShipmentStatus } from "@/lib/types";
 
 const shipmentStyles: Record<ShipmentStatus, string> = {
   quote_requested: "bg-zinc-100 text-zinc-700 ring-zinc-950/10",
-  quote_sent: "bg-blue-50 text-blue-700 ring-blue-700/10",
-  booked: "bg-emerald-50 text-emerald-700 ring-emerald-700/10",
+  quote_sent: "bg-[#eef5ff] text-[#2563eb] ring-[#75a7ff]/20",
+  booked: "bg-[#edffe1] text-zinc-800 ring-[#b7ff4a]/50",
   pickup_scheduled: "bg-amber-50 text-amber-800 ring-amber-700/10",
-  in_transit: "bg-cyan-50 text-cyan-800 ring-cyan-700/10",
-  delivery_scheduled: "bg-violet-50 text-violet-800 ring-violet-700/10",
-  delivered: "bg-green-50 text-green-800 ring-green-700/10",
+  in_transit: "bg-[#e9fbff] text-cyan-800 ring-cyan-700/10",
+  delivery_scheduled: "bg-[#eef5ff] text-[#2563eb] ring-[#75a7ff]/20",
+  delivered: "bg-[#edffe1] text-zinc-800 ring-[#b7ff4a]/50",
   issue: "bg-red-50 text-red-700 ring-red-700/10",
 };
 
 const quoteStyles: Record<QuoteStatus, string> = {
   draft: "bg-zinc-100 text-zinc-700 ring-zinc-950/10",
   requested: "bg-amber-50 text-amber-800 ring-amber-700/10",
-  priced: "bg-blue-50 text-blue-700 ring-blue-700/10",
-  accepted: "bg-green-50 text-green-800 ring-green-700/10",
+  priced: "bg-[#eef5ff] text-[#2563eb] ring-[#75a7ff]/20",
+  accepted: "bg-[#edffe1] text-zinc-800 ring-[#b7ff4a]/50",
   expired: "bg-zinc-100 text-zinc-700 ring-zinc-950/10",
   cancelled: "bg-red-50 text-red-700 ring-red-700/10",
 };

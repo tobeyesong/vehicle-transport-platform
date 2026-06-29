@@ -6,9 +6,16 @@ import { StatusBadge } from "@/components/status-badge";
 
 export function ShipmentTable({ shipments }: { shipments: Shipment[] }) {
   return (
-    <section className="rounded-lg bg-white ring-1 ring-zinc-950/10">
-      <div className="border-b border-zinc-950/10 p-5">
-        <h3 className="text-lg font-semibold text-zinc-950">Active shipments</h3>
+    <section className="overflow-hidden rounded-[24px] bg-white/94 shadow-[0_18px_70px_rgba(21,24,33,0.08)] ring-1 ring-zinc-950/5">
+      <div className="border-b border-zinc-950/5 p-5">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <h3 className="text-lg font-semibold text-zinc-950">
+            Active shipments
+          </h3>
+          <span className="rounded-full bg-[#eef5ff] px-3 py-1 text-sm/6 font-medium text-zinc-700 ring-1 ring-zinc-950/5">
+            dispatch synced
+          </span>
+        </div>
         <p className="mt-1 max-w-[64ch] text-base/7 text-zinc-600 sm:text-sm/6">
           Pickup windows, delivery risk, carrier assignment, and payment state.
         </p>
@@ -32,14 +39,14 @@ export function ShipmentTable({ shipments }: { shipments: Shipment[] }) {
                   <p className="flex min-w-0 items-center gap-2">
                     <MapPin
                       aria-hidden="true"
-                      className="size-5 shrink-0 stroke-emerald-700 sm:size-4"
+                      className="size-5 shrink-0 stroke-[#2563eb] sm:size-4"
                     />
                     {shipment.carrierName ?? "Carrier pending"}
                   </p>
                   <p className="flex min-w-0 items-center gap-2">
                     <CalendarClock
                       aria-hidden="true"
-                      className="size-5 shrink-0 stroke-emerald-700 sm:size-4"
+                      className="size-5 shrink-0 stroke-[#2563eb] sm:size-4"
                     />
                     Delivery target{" "}
                     {new Intl.DateTimeFormat("en-US", {
@@ -57,7 +64,7 @@ export function ShipmentTable({ shipments }: { shipments: Shipment[] }) {
                   {formatCurrency(shipment.priceCents)}
                 </p>
                 <Link
-                  className="relative inline-flex min-h-9 items-center gap-2 rounded-md px-3 py-2 text-sm font-semibold text-zinc-800 ring-1 ring-zinc-950/10 hover:bg-zinc-50 hover:text-emerald-700"
+                  className="relative inline-flex min-h-9 items-center gap-2 rounded-xl bg-white px-3 py-2 text-sm font-semibold text-zinc-800 ring-1 ring-zinc-950/5 hover:text-[#2563eb]"
                   href={`/shipments?selected=${shipment.id}`}
                 >
                   <span
@@ -72,15 +79,15 @@ export function ShipmentTable({ shipments }: { shipments: Shipment[] }) {
             <ol className="mt-5 grid gap-2 @3xl:grid-cols-7" role="list">
               {getTimeline(shipment.status).map((event) => (
                 <li
-                  className="rounded-md bg-zinc-50 p-3 ring-1 ring-zinc-950/10"
+                  className="rounded-[14px] bg-[#f8fbff] p-3 ring-1 ring-zinc-950/5"
                   key={`${shipment.id}-${event.label}`}
                 >
                   <div
                     className={`mb-2 size-2 rounded-full ${
                       event.status === "complete"
-                        ? "bg-emerald-600"
+                        ? "bg-[#16a34a]"
                         : event.status === "current"
-                          ? "bg-amber-500"
+                          ? "bg-[#b7ff4a]"
                         : event.status === "blocked"
                             ? "bg-red-500"
                             : "bg-zinc-300"

@@ -8,7 +8,7 @@ export function MetricCard({
   detail: string;
 }) {
   return (
-    <section className="@container rounded-lg bg-white p-5 ring-1 ring-zinc-950/10">
+    <section className="@container rounded-[22px] bg-white/90 p-5 shadow-[0_16px_50px_rgba(21,24,33,0.07)] ring-1 ring-zinc-950/5">
       <p className="truncate text-base/7 font-medium text-zinc-600 sm:text-sm/6">
         {label}
       </p>

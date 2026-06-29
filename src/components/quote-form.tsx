@@ -12,7 +12,7 @@ const fields = [
 
 const labelClass = "text-base/7 font-medium text-zinc-950 sm:text-sm/6";
 const inputClass =
-  "h-12 w-full rounded-md bg-white px-3 text-base text-zinc-950 outline-1 -outline-offset-1 outline-zinc-300 placeholder:text-zinc-400 focus-visible:outline-2 focus-visible:-outline-offset-1 focus-visible:outline-emerald-700 sm:h-10 sm:text-sm/6";
+  "h-12 w-full rounded-xl bg-white/88 px-3 text-base text-zinc-950 outline-1 -outline-offset-1 outline-zinc-950/10 placeholder:text-zinc-400 focus-visible:outline-2 focus-visible:-outline-offset-1 focus-visible:outline-[#2563eb] sm:h-10 sm:text-sm/6";
 
 export function QuoteForm() {
   const [status, setStatus] = useState<"idle" | "saving" | "saved" | "error">(
@@ -46,12 +46,15 @@ export function QuoteForm() {
 
   return (
     <form
-      className="rounded-lg bg-white p-5 ring-1 ring-zinc-950/10"
+      className="overflow-hidden rounded-[28px] bg-white/94 p-5 shadow-[0_24px_90px_rgba(21,24,33,0.10)] ring-1 ring-zinc-950/5 sm:p-6"
       onSubmit={submit}
     >
-      <div>
-        <h3 className="text-lg font-semibold text-zinc-950">
-          New quote request
+      <div className="rounded-[22px] bg-[#f8fbff] p-5 ring-1 ring-zinc-950/5">
+        <p className="font-mono text-sm/6 font-semibold uppercase tracking-wide text-[#2563eb]">
+          Quote request
+        </p>
+        <h3 className="mt-2 text-2xl font-semibold tracking-tight text-zinc-950 text-balance">
+          Price a vehicle move in one pass
         </h3>
         <p className="mt-1 max-w-[64ch] text-base/7 text-zinc-600 sm:text-sm/6">
           Capture the lane, timing, vehicle, and budget in one pass.
@@ -70,8 +73,8 @@ export function QuoteForm() {
               name="vehicleId"
             >
               <option value="veh_aston">2024 Mercedes-Benz G 63</option>
-              <option value="veh_dealer">2023 Porsche 911 Carrera</option>
-              <option value="veh_family">2022 Cadillac Escalade</option>
+              <option value="veh_dealer">2020 Nissan GT-R</option>
+              <option value="veh_family">2015 Nissan Juke</option>
             </select>
             <ChevronDown
               aria-hidden="true"
@@ -133,7 +136,7 @@ export function QuoteForm() {
 
       <div className="mt-6 flex flex-wrap items-center gap-3">
         <button
-          className="relative inline-flex min-h-9 items-center gap-2 rounded-md bg-emerald-700 py-2 pr-3 pl-2 text-sm font-semibold text-white hover:bg-emerald-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700 disabled:cursor-not-allowed disabled:bg-zinc-400"
+          className="relative inline-flex min-h-9 items-center gap-2 rounded-xl bg-zinc-950 py-2 pr-3 pl-2 text-sm font-semibold text-white hover:bg-zinc-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-zinc-950 disabled:cursor-not-allowed disabled:bg-zinc-400"
           disabled={status === "saving"}
           type="submit"
         >
@@ -145,7 +148,7 @@ export function QuoteForm() {
           {status === "saving" ? "Submitting" : "Submit quote"}
         </button>
         {status === "saved" && (
-          <p className="text-base/7 font-medium text-emerald-700 sm:text-sm/6">
+          <p className="text-base/7 font-medium text-zinc-700 sm:text-sm/6">
             Quote captured. CRM sync queued.
           </p>
         )}
